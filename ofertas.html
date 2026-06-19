@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ofertas Especiales - Farmacia Académica CECyTEM">
+  <title>Ofertas - Farmacia Académica CECyTEM</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #00b894;
+      --secondary: #0984e3;
+      --dark: #2d3436;
+      --light: #f8f9fa;
+      --accent: #ff7675;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', system-ui, sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      padding-top: 80px;
+    }
+
+    h1, h2 { font-family: 'Roboto Slab', serif; }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 25px;
+      height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.4rem;
+      color: #e74c3c;
+      margin-bottom: 60px;
+    }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .producto-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+
+    .producto-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .producto-img {
+      height: 220px;
+      background: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+    }
+
+    .descuento-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #e74c3c;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .producto-info {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .precio-original {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 1.2rem;
+    }
+
+    .precio-oferta {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+
+    .ahorro {
+      color: #27ae60;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <a href="inicio.html" class="logo">
+        🧪 Farmacia Académica <span style="color:var(--secondary)">CECyTEM</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="medicamentos.php">Medicamentos</a></li>
+        <li><a href="ofertas.html">Ofertas</a></li>
+        
+        <li><a href="reseñas.html">Reseñas</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <a href="carrito.php" style="font-size:1.8rem;">🛒 <span id="cart-count" style="background:#ff7675;color:white;padding:2px 7px;border-radius:50%;font-size:0.8rem;">0</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>🔥 Ofertas Especiales</h1>
+    <p class="subtitle">Productos con descuentos exclusivos esta semana</p>
+
+    <div class="productos-grid" id="ofertas-grid"></div>
+  </div>
+
+  
+
+  <script>
+    // Productos DIFERENTES a los de medicamentos.html
+    const ofertas = [
+      { id: 201, nombre: "Crema Hidratante Facial", precioOriginal: 180, precioOferta: 119, descuento: 34, img: "🧴", desc: "Piel seca y sensible" },
+      { id: 202, nombre: "Termómetro Digital", precioOriginal: 250, precioOferta: 169, descuento: 32, img: "🌡️", desc: "Precisión clínica" },
+      { id: 203, nombre: "Mascarillas KN95", precioOriginal: 180, precioOferta: 99, descuento: 45, img: "😷", desc: "Paquete de 10 unidades" },
+      { id: 204, nombre: "Multivitamínico Adultos", precioOriginal: 165, precioOferta: 115, descuento: 30, img: "🟡", desc: "30 tabletas" },
+      { id: 205, nombre: "Alcohol en Gel 70°", precioOriginal: 85, precioOferta: 49, descuento: 42, img: "🧪", desc: "500 ml" },
+      { id: 206, nombre: "Bandas Elasticas", precioOriginal: 120, precioOferta: 79, descuento: 34, img: "🩹", desc: "Caja de 20 unidades" },
+      { id: 207, nombre: "Insulina Glargina", precioOriginal: 650, precioOferta: 499, descuento: 23, img: "💉", desc: "Larga duración" },
+      { id: 208, nombre: "Suero Fisiológico", precioOriginal: 95, precioOferta: 65, descuento: 32, img: "🧪", desc: "500 ml" }
+    ];
+
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+    function renderOfertas() {
+      const grid = document.getElementById('ofertas-grid');
+      grid.innerHTML = '';
+
+      ofertas.forEach(prod => {
+        const ahorro = prod.precioOriginal - prod.precioOferta;
+
+        const card = document.createElement('div');
+        card.className = 'producto-card';
+        card.innerHTML = `
+          <div class="producto-img">
+            ${prod.img}
+            <div class="descuento-badge">-${prod.descuento}%</div>
+          </div>
+          <div class="producto-info">
+            <h3>${prod.nombre}</h3>
+            <p style="color:#666; margin:8px 0 15px;">${prod.desc}</p>
+            
+            <div style="margin:15px 0;">
+              <span class="precio-original">$${prod.precioOriginal}</span><br>
+              <span class="precio-oferta">$${prod.precioOferta}</span>
+            </div>
+            
+            <p class="ahorro">¡Ahorra $${ahorro}!</p>
+            
+            <button onclick="agregarAlCarrito(${prod.id})" class="btn">Agregar al Carrito</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    window.agregarAlCarrito = function(id) {
+      const producto = ofertas.find(p => p.id === id);
+      if (!producto) return;
+
+      const existente = carrito.find(item => item.id === id);
+      
+      if (existente) {
+        existente.cantidad++;
+      } else {
+        carrito.push({ 
+          ...producto, 
+          cantidad: 1, 
+          precio: producto.precioOferta 
+        });
+      }
+
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      actualizarContador();
+      
+      alert(`✅ ${producto.nombre} agregado al carrito`);
+    };
+
+    function actualizarContador() {
+      const total = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+      document.getElementById('cart-count').textContent = total;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderOfertas();
+      actualizarContador();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacto - Farmacia Académica CECyTEM">
+  <title>Contacto - Farmacia Académica CECyTEM</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --primary: #00b894;
+      --secondary: #0984e3;
+      --dark: #2d3436;
+      --light: #f8f9fa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', system-ui, sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      padding-top: 80px;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 { font-family: 'Roboto Slab', serif; }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 25px;
+      height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 50px;
+      color: var(--dark);
+    }
+
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      padding: 50px;
+    }
+
+    .contact-info h2 {
+      margin-bottom: 30px;
+      color: var(--primary);
+    }
+
+    .info-item {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .info-item i {
+      font-size: 2rem;
+      color: var(--primary);
+      min-width: 40px;
+    }
+
+    .location-link {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 15px;
+      transition: all 0.3s;
+    }
+
+    .location-link:hover {
+      background: #00a085;
+      transform: translateY(-3px);
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+      margin-top: 80px;
+    }
+
+    @media (max-width: 992px) {
+      .contact-content {
+        grid-template-columns: 1fr;
+        padding: 40px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <a href="inicio.html" class="logo">
+        🧪 Farmacia Académica <span style="color:var(--secondary)">CECyTEM</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="medicamentos.php">Medicamentos</a></li>
+        <li><a href="ofertas.html">Ofertas</a></li>
+        <li><a href="reseñas.html">Reseñas</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <a href="carrito.php" style="font-size:1.8rem;">🛒 <span id="cart-count" style="background:#ff7675;color:white;padding:2px 7px;border-radius:50%;font-size:0.8rem;">0</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Contáctanos</h1>
+
+    <div class="contact-content">
+      <!-- Información de Contacto -->
+      <div class="contact-info">
+        <h2>Información de Contacto</h2>
+
+        <div class="info-item">
+          <i>📍</i>
+          <div>
+            <strong>Dirección</strong><br><br>
+            Carretera Federal Nogales (Toluca - Zitácuaro) Km. 114<br>
+            Santa Isabel del Monte<br>
+            50960 Villa Victoria, Estado de México<br><br>
+            <strong>Plantel CECyTEM Villa Victoria</strong>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <i>📞</i>
+          <div>
+            <strong>Teléfonos</strong><br><br>
+            <a href="tel:7155938626" style="color:var(--primary)">715 593 8626</a><br>
+            <a href="tel:7292287085" style="color:var(--primary)">729 228 7085</a><br>
+            <a href="tel:7293628812" style="color:var(--primary)">729 362 8812</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <i>🕒</i>
+          <div>
+            <strong>Horario de Atención</strong><br><br>
+            Lunes a Viernes: 8:00 am - 6:00 pm<br>
+            Sábados: 9:00 am - 2:00 pm
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de Ubicación con enlace -->
+      <div style="padding: 40px 20px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+        <h2 style="margin-bottom: 25px; color: var(--primary);">Visítanos</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 30px;">
+          Estamos ubicados dentro del<br>
+          <strong>Plantel CECyTEM Villa Victoria</strong>
+        </p>
+        
+        <a href="https://www.google.com/maps/search/?api=1&query=Carretera+Federal+Nogales+Km+114%2C+Santa+Isabel+del+Monte%2C+50960+Villa+Victoria%2C+M%C3%A9x." 
+           target="_blank" 
+           class="location-link">
+          📍 Ver Ubicación en Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script>
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    document.getElementById('cart-count').textContent = carrito.reduce((a, b) => a + (b.cantidad || 1), 0);
+  </script>
+</body>
+</html>
